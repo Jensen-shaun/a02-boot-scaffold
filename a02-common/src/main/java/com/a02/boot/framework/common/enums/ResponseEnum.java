@@ -7,7 +7,8 @@ import lombok.Getter;
  * API 返回码枚举：code 沿用 HTTP 状态码语义，message 为可直接提示给用户的文案。
  *
  * <p>供 {@code ApiResponse}、{@code BizException} 使用，只决定响应体内容，不影响 HTTP 响应状态码（恒为 200）；
- * 按 code 反查枚举用 {@code BasicEnum.fromValue(code, ResponseEnum.class)}。</p>
+ * {@code BasicEnum.fromValue(500, ResponseEnum.class)} 返回先声明的 {@link #FAILED}。
+ * 两个 500 仅凭 code 无法区分。构造响应时请直接传入对应枚举，展示时使用响应中的 message。</p>
  */
 @Getter
 @AllArgsConstructor

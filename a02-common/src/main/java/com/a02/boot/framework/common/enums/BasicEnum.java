@@ -24,7 +24,7 @@ public interface BasicEnum<V extends Serializable, E extends Enum<E>> {
      * @param <B>   {@link BasicEnum} 的子类类型
      * @param <V>   子枚举值的类型
      * @param <E>   子枚举的类型
-     * @return 返回 {@link BasicEnum} 对应的子类实例
+     * @return 按声明顺序返回第一个匹配项；没有匹配项时返回 null
      */
     static <B extends BasicEnum<V, E>, V extends Serializable, E extends Enum<E>> B fromValue(V value, Class<B> clazz) {
         return Arrays.stream(clazz.getEnumConstants())
